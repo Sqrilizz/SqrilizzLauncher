@@ -32,7 +32,10 @@ pub fn apply_zip_override<R: Read + Seek>(
 			return Ok(());
 		};
 
-		if !old_pack.file_names().any(|x| x == name.to_string_lossy()) {
+		if !old_pack
+			.file_names()
+			.any(|x| x.is_ok_and(|x| x == name.to_string_lossy()))
+		{
 			return Ok(());
 		}
 

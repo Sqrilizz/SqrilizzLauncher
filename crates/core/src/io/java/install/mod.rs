@@ -393,6 +393,7 @@ fn extract_archive<R: Read + Seek>(reader: R, out_dir: &Path) -> anyhow::Result<
 			.file_names()
 			.next()
 			.context("Missing archive internal directory")?
+			.context("Failed to read archive entry name")?
 			.to_string();
 
 		archive
